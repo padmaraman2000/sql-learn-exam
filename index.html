@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SQL Interview Prep — Learn & Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--surface3:#30363d;
+  --border:#30363d;--border2:#444c56;
+  --ink:#e6edf3;--ink2:#8b949e;--ink3:#484f58;
+  --accent:#f78166;--accent2:#79c0ff;--accent3:#56d364;--accent4:#d2a8ff;
+  --yellow:#e3b341;
+  --easy-bg:#0d4429;--easy-t:#56d364;
+  --med-bg:#341a00;--med-t:#e3b341;
+  --hard-bg:#3d0014;--hard-t:#f85149;
+  --expert-bg:#2d1d6e;--expert-t:#d2a8ff;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Syne',sans-serif;color:var(--ink);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 20% 10%,#f7816618 0%,transparent 60%),
+    radial-gradient(ellipse 50% 30% at 80% 80%,#79c0ff12 0%,transparent 60%);}
+
+/* ═══ PAGE SECTIONS ═══ */
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ═══ HERO ═══ */
+.hero{padding:56px 40px 36px;max-width:1140px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);
+  background:var(--surface);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:2px;
+  padding:5px 14px;border-radius:20px;margin-bottom:24px;color:var(--ink2)}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.8rem);
+  line-height:1.0;letter-spacing:-2px;margin-bottom:14px}
+.hero h1 .line2{font-style:italic;font-weight:300;color:var(--accent)}
+.hero-sub{font-size:.95rem;color:var(--ink2);max-width:520px;line-height:1.75;margin-bottom:32px;
+  font-family:'DM Mono',monospace;font-weight:300}
+.stats-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:12px 20px;display:flex;flex-direction:column;gap:2px;min-width:100px}
+.stat-val{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1}
+.stat-label{font-size:.65rem;color:var(--ink3);letter-spacing:1.5px;font-family:'DM Mono',monospace;text-transform:uppercase}
+
+/* ═══ CONTROLS ═══ */
+.controls-wrap{max-width:1140px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.search-box{flex:1;min-width:180px;position:relative}
+.search-box input{width:100%;padding:9px 14px 9px 36px;background:var(--bg);border:1px solid var(--border);
+  border-radius:6px;color:var(--ink);font-family:'DM Mono',monospace;font-size:.82rem;outline:none;transition:border-color .2s}
+.search-box input::placeholder{color:var(--ink3)}
+.search-box input:focus{border-color:var(--accent)}
+.search-box::before{content:'⌕';position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;
+  color:var(--ink2);cursor:pointer;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.5px;transition:all .2s}
+.chip:hover{border-color:var(--border2);color:var(--ink)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:500}
+.chip.easy.active{background:var(--accent3);border-color:var(--accent3);color:#000}
+.chip.medium.active{background:var(--yellow);border-color:var(--yellow);color:#000}
+.chip.hard.active{background:#f85149;border-color:#f85149;color:#fff}
+.chip.expert.active{background:var(--accent4);border-color:var(--accent4);color:#000}
+
+/* ═══ PROGRESS ═══ */
+.prog-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:12px 18px;display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.prog-track{flex:1;height:6px;background:var(--surface3);border-radius:3px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--yellow));border-radius:3px;transition:width .4s ease;width:0%}
+.prog-text{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--ink2);white-space:nowrap}
+
+/* ═══ MAIN CONTENT ═══ */
+.main{max-width:1140px;margin:0 auto;padding:0 40px 40px;position:relative;z-index:1}
+.sec-head{display:flex;align-items:center;gap:12px;margin:36px 0 16px}
+.sec-tag{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:2px;background:var(--surface2);
+  border:1px solid var(--border);color:var(--accent);padding:4px 12px;border-radius:4px;white-space:nowrap}
+.sec-title{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;letter-spacing:-0.5px}
+.sec-line{flex:1;height:1px;background:var(--border);margin-left:4px}
+.q-list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .2s}
+.card:hover{border-color:var(--border2);box-shadow:0 4px 20px #00000040}
+.card.open{border-color:var(--accent);box-shadow:0 0 0 1px #f7816620}
+.card-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;cursor:pointer;user-select:none}
+.q-idx{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--ink3);min-width:30px;flex-shrink:0;margin-top:3px}
+.q-text{flex:1;font-size:.93rem;font-weight:600;line-height:1.5;color:var(--ink)}
+.q-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.badge{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.5px;padding:3px 8px;border-radius:4px;font-weight:500}
+.badge.easy{background:var(--easy-bg);color:var(--easy-t)}
+.badge.medium{background:var(--med-bg);color:var(--med-t)}
+.badge.hard{background:var(--hard-bg);color:var(--hard-t)}
+.badge.expert{background:var(--expert-bg);color:var(--expert-t)}
+.arr{color:var(--ink3);transition:transform .3s;font-size:.9rem;margin-top:2px}
+.card.open .arr{transform:rotate(180deg);color:var(--accent)}
+.card-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.card.open .card-body{max-height:3000px}
+.answer{padding:18px 18px 22px 60px;border-top:1px solid var(--border)}
+.answer p{font-size:.9rem;line-height:1.85;color:var(--ink2);margin-bottom:10px}
+.answer p:last-child{margin-bottom:0}
+.answer strong{color:var(--ink);font-weight:600}
+.answer ul,.answer ol{padding-left:18px;margin-bottom:10px}
+.answer li{font-size:.9rem;line-height:1.85;color:var(--ink2);margin-bottom:3px}
+.answer li strong{color:var(--ink)}
+.answer h4{font-size:.88rem;color:var(--accent2);margin:14px 0 6px;font-weight:600;letter-spacing:.5px}
+.sql{background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:14px 16px;
+  font-family:'DM Mono',monospace;font-size:.78rem;line-height:1.9;margin:12px 0;overflow-x:auto;position:relative}
+.sql::before{content:'SQL';position:absolute;top:8px;right:12px;font-size:.6rem;color:var(--ink3);letter-spacing:1px}
+.kw{color:#ff7b72}.fn{color:#79c0ff}.str{color:#a5d6ff}.num{color:#f2cc60}
+.cm{color:#8b949e;font-style:italic}.tbl{color:#ffa657}.col{color:#7ee787}
+.tbl-wrap{overflow-x:auto;margin:12px 0}
+.qt{width:100%;border-collapse:collapse;font-size:.82rem;font-family:'DM Mono',monospace}
+.qt th{background:var(--surface2);color:var(--accent2);padding:9px 14px;text-align:left;border:1px solid var(--border);font-weight:500;letter-spacing:.5px;white-space:nowrap}
+.qt td{padding:8px 14px;border:1px solid var(--border);color:var(--ink2);vertical-align:top}
+.qt tr:hover td{background:var(--surface2)}
+.tip,.note,.warn{border-radius:6px;padding:11px 16px;margin:12px 0;font-size:.85rem;line-height:1.75;font-family:'DM Mono',monospace;font-weight:300}
+.tip{background:#0d2d0d;border-left:3px solid var(--accent3);color:#86e89a}.tip::before{content:'💡 '}
+.note{background:#0d2040;border-left:3px solid var(--accent2);color:#93c5fd}.note::before{content:'📌 '}
+.warn{background:#2d1500;border-left:3px solid var(--yellow);color:#fcd34d}.warn::before{content:'⚠️ '}
+
+/* ═══ START EXAM BANNER ═══ */
+.exam-banner{
+  margin:40px 0 0;
+  background:linear-gradient(135deg,#1a0a00,#2d1500);
+  border:1.5px solid var(--accent);border-radius:16px;
+  padding:40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.exam-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%,#f7816618,transparent);
+  pointer-events:none;
+}
+.exam-banner h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;
+  color:var(--accent);margin-bottom:10px;letter-spacing:-1px}
+.exam-banner p{color:var(--ink2);font-family:'DM Mono',monospace;font-size:.88rem;
+  line-height:1.7;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto}
+.exam-meta{display:flex;justify-content:center;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.exam-meta-item{background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:12px 20px;text-align:center}
+.exam-meta-item strong{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--accent)}
+.exam-meta-item span{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--ink3);letter-spacing:1px}
+.btn-start-exam{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#000;font-family:'Syne',sans-serif;
+  font-size:1rem;font-weight:700;padding:14px 36px;border:none;
+  border-radius:8px;cursor:pointer;letter-spacing:.5px;transition:all .2s;
+}
+.btn-start-exam:hover{background:#ff9a8b;transform:translateY(-2px);box-shadow:0 8px 24px #f7816640}
+
+/* ═══ EXAM PAGE ═══ */
+#examPage{background:var(--bg);min-height:100vh}
+.exam-header{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:16px 40px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.exam-header-left h2{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.exam-header-left p{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--ink2);margin-top:2px}
+.exam-timer{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:8px 16px;
+}
+.timer-display{font-family:'DM Mono',monospace;font-size:1.2rem;font-weight:500;color:var(--ink);letter-spacing:2px}
+.timer-display.warning{color:var(--yellow)}
+.timer-display.danger{color:#f85149;animation:timerPulse 1s ease-in-out infinite}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.exam-progress-bar{height:3px;background:var(--surface3)}
+.exam-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--yellow));transition:width .3s}
+
+.exam-body{max-width:820px;margin:0 auto;padding:40px 24px 100px}
+.exam-q-counter{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--ink3);
+  letter-spacing:2px;margin-bottom:12px;text-transform:uppercase}
+.exam-question{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;
+  line-height:1.6;margin-bottom:8px;color:var(--ink)}
+.exam-q-badge{margin-bottom:24px}
+.exam-options{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.exam-opt{
+  padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-size:.9rem;
+  color:var(--ink2);transition:all .2s;text-align:left;width:100%;display:flex;align-items:center;gap:12px;
+}
+.exam-opt:hover:not(:disabled){border-color:var(--border2);color:var(--ink);background:var(--surface2)}
+.exam-opt.selected{border-color:var(--accent2);color:var(--accent2);background:#0d2040}
+.exam-opt.correct{border-color:var(--accent3);color:var(--accent3);background:var(--easy-bg)}
+.exam-opt.wrong{border-color:#f85149;color:#f85149;background:var(--hard-bg)}
+.exam-opt.reveal-correct{border-color:var(--accent3);color:var(--accent3);background:var(--easy-bg)}
+.exam-opt:disabled{cursor:default}
+.opt-letter{width:28px;height:28px;border-radius:6px;background:var(--surface3);
+  display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;
+  font-size:.75rem;font-weight:500;flex-shrink:0;transition:background .2s}
+.exam-opt.selected .opt-letter{background:var(--accent2);color:#000}
+.exam-opt.correct .opt-letter{background:var(--accent3);color:#000}
+.exam-opt.wrong .opt-letter{background:#f85149;color:#fff}
+.exam-opt.reveal-correct .opt-letter{background:var(--accent3);color:#000}
+
+.exam-explanation{
+  background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent2);
+  border-radius:6px;padding:14px 16px;margin-bottom:24px;
+  font-family:'DM Mono',monospace;font-size:.83rem;line-height:1.75;color:var(--ink2);
+  display:none;
+}
+.exam-explanation.show{display:block}
+.exam-explanation strong{color:var(--accent2)}
+
+.exam-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn-exam{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;
+  padding:11px 24px;border-radius:6px;cursor:pointer;border:1.5px solid var(--border);
+  background:transparent;color:var(--ink2);transition:all .2s;letter-spacing:.3px;
+}
+.btn-exam:hover{border-color:var(--border2);color:var(--ink)}
+.btn-exam.primary{background:var(--accent);border-color:var(--accent);color:#000}
+.btn-exam.primary:hover{background:#ff9a8b;box-shadow:0 4px 16px #f7816640}
+.btn-exam:disabled{opacity:.4;cursor:not-allowed}
+.skip-btn{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--ink3);
+  background:transparent;border:none;cursor:pointer;padding:4px;letter-spacing:1px}
+.skip-btn:hover{color:var(--ink2)}
+
+/* ═══ RESULT PAGE ═══ */
+#resultPage{background:var(--bg);min-height:100vh;position:relative;z-index:1}
+.result-wrap{max-width:860px;margin:0 auto;padding:60px 24px 80px;text-align:center}
+.result-trophy{font-size:5rem;margin-bottom:20px;animation:trophyBounce .6s ease}
+@keyframes trophyBounce{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.result-grade{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:700;
+  margin-bottom:8px;letter-spacing:-2px}
+.result-grade.A{color:var(--accent3)}
+.result-grade.B{color:var(--accent2)}
+.result-grade.C{color:var(--yellow)}
+.result-grade.D{color:var(--accent)}
+.result-grade.F{color:#f85149}
+.result-msg{font-family:'DM Mono',monospace;font-size:.9rem;color:var(--ink2);
+  line-height:1.7;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto}
+.result-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:48px}
+.rs{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 16px}
+.rs-val{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;margin-bottom:4px}
+.rs-val.green{color:var(--accent3)}.rs-val.red{color:#f85149}
+.rs-val.blue{color:var(--accent2)}.rs-val.yellow{color:var(--yellow)}
+.rs-label{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase}
+
+/* Donut chart */
+.donut-wrap{display:flex;justify-content:center;margin-bottom:40px}
+.donut{position:relative;width:160px;height:160px}
+.donut svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center}
+.donut-pct{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--ink)}
+.donut-lbl{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--ink3);letter-spacing:1px}
+
+/* Review table */
+.review-title{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;
+  margin-bottom:16px;text-align:left;letter-spacing:-0.5px}
+.review-list{display:flex;flex-direction:column;gap:8px;margin-bottom:40px;text-align:left}
+.review-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.review-icon{font-size:1rem;flex-shrink:0;margin-top:2px}
+.review-q{font-size:.85rem;color:var(--ink2);line-height:1.6;flex:1}
+.review-q strong{display:block;color:var(--ink);font-size:.88rem;margin-bottom:3px}
+.review-ans{font-family:'DM Mono',monospace;font-size:.75rem;margin-top:4px}
+.review-ans.correct{color:var(--accent3)}
+.review-ans.wrong{color:#f85149}
+
+.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-result{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;
+  padding:13px 28px;border-radius:8px;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.btn-result.primary{background:var(--accent);border:none;color:#000}
+.btn-result.primary:hover{background:#ff9a8b;transform:translateY(-2px)}
+.btn-result.outline{background:transparent;border:1.5px solid var(--border2);color:var(--ink2)}
+.btn-result.outline:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ═══ BACK TOP ═══ */
+#backTop{position:fixed;bottom:28px;right:28px;width:42px;height:42px;border-radius:8px;
+  background:var(--surface2);border:1px solid var(--border2);color:var(--ink);font-size:1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px #00000060;opacity:0;transform:translateY(8px);transition:all .3s;z-index:999}
+#backTop.show{opacity:1;transform:translateY(0)}
+.empty{text-align:center;padding:60px;color:var(--ink3);font-family:'DM Mono',monospace}
+
+@media(max-width:640px){
+  .hero,.controls-wrap,.main{padding-left:16px;padding-right:16px}
+  .hero{padding-top:32px}.answer{padding:16px}
+  .q-right{display:none}.exam-header{padding:12px 16px}
+  .exam-body{padding:24px 16px 80px}.result-wrap{padding:40px 16px}
+  .exam-banner{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PAGE 1: LEARN ══════════════ -->
+<div class="page active" id="learnPage">
+
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span> SQL INTERVIEW PREP · LEARN + TEST</div>
+    <h1>SQL Interview<br/><span class="line2">Questions & Answers</span></h1>
+    <p class="hero-sub">Read all topics thoroughly, then take the final exam to test yourself. Real interview questions with detailed answers.</p>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-val" id="totalQ">0</span><span class="stat-label">Questions</span></div>
+      <div class="stat"><span class="stat-val">7</span><span class="stat-label">Sections</span></div>
+      <div class="stat"><span class="stat-val" id="openedQ">0</span><span class="stat-label">Explored</span></div>
+      <div class="stat"><span class="stat-val">25</span><span class="stat-label">Exam Q's</span></div>
+    </div>
+  </div>
+
+  <div class="controls-wrap">
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInp" placeholder="Search questions..." oninput="renderAll()"/>
+      </div>
+      <div class="chips">
+        <button class="chip active" onclick="setLv(this,'all')">All</button>
+        <button class="chip easy" onclick="setLv(this,'easy')">🟢 Beginner</button>
+        <button class="chip medium" onclick="setLv(this,'medium')">🟡 Intermediate</button>
+        <button class="chip hard" onclick="setLv(this,'hard')">🔴 Advanced</button>
+        <button class="chip expert" onclick="setLv(this,'expert')">🟣 Expert</button>
+      </div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+      <div class="prog-text" id="progText">0% explored</div>
+    </div>
+  </div>
+
+  <div class="main" id="root"></div>
+
+  <!-- EXAM BANNER -->
+  <div class="main">
+    <div class="exam-banner">
+      <h2>🎯 Ready for the Exam?</h2>
+      <p>You've studied the material. Now put yourself to the test! 25 questions covering all SQL topics — timed, scored, and graded.</p>
+      <div class="exam-meta">
+        <div class="exam-meta-item"><strong>25</strong><span>QUESTIONS</span></div>
+        <div class="exam-meta-item"><strong>20 min</strong><span>TIME LIMIT</span></div>
+        <div class="exam-meta-item"><strong>A–F</strong><span>GRADE</span></div>
+        <div class="exam-meta-item"><strong>MCQ</strong><span>FORMAT</span></div>
+      </div>
+      <button class="btn-start-exam" onclick="startExam()">🚀 Start Final Exam</button>
+    </div>
+    <div style="height:60px"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════ PAGE 2: EXAM ══════════════ -->
+<div class="page" id="examPage">
+  <div class="exam-header">
+    <div class="exam-header-left">
+      <h2>SQL Final Exam</h2>
+      <p id="examQCounter">Question 1 of 25</p>
+    </div>
+    <div class="exam-timer">
+      ⏱ <span class="timer-display" id="timerDisplay">20:00</span>
+    </div>
+  </div>
+  <div class="exam-progress-bar">
+    <div class="exam-progress-fill" id="examProgFill" style="width:0%"></div>
+  </div>
+
+  <div class="exam-body">
+    <div class="exam-q-counter" id="examQNum">QUESTION 1 / 25</div>
+    <div class="exam-question" id="examQText"></div>
+    <div class="exam-q-badge" id="examQBadge"></div>
+    <div class="exam-options" id="examOptions"></div>
+    <div class="exam-explanation" id="examExplanation"></div>
+    <div class="exam-nav">
+      <button class="skip-btn" onclick="skipQuestion()">Skip →</button>
+      <div style="display:flex;gap:10px">
+        <button class="btn-exam" id="btnCheck" onclick="checkAnswer()" disabled>Check Answer</button>
+        <button class="btn-exam primary" id="btnNext" onclick="nextQuestion()" style="display:none">Next →</button>
+        <button class="btn-exam primary" id="btnFinish" onclick="finishExam()" style="display:none">Finish Exam 🏁</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 3: RESULTS ══════════════ -->
+<div class="page" id="resultPage">
+  <div class="result-wrap">
+    <div class="result-trophy" id="resTrophy">🏆</div>
+    <div class="result-grade" id="resGrade">A</div>
+    <div class="result-msg" id="resMsg"></div>
+
+    <div class="donut-wrap">
+      <div class="donut">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#21262d" stroke-width="18"/>
+          <circle id="donutArc" cx="80" cy="80" r="60" fill="none" stroke="#56d364" stroke-width="18"
+            stroke-dasharray="0 377" stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/>
+        </svg>
+        <div class="donut-center">
+          <div class="donut-pct" id="donutPct">0%</div>
+          <div class="donut-lbl">SCORE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-stats">
+      <div class="rs"><div class="rs-val green" id="resCorrect">0</div><div class="rs-label">Correct</div></div>
+      <div class="rs"><div class="rs-val red" id="resWrong">0</div><div class="rs-label">Wrong</div></div>
+      <div class="rs"><div class="rs-val blue" id="resSkipped">0</div><div class="rs-label">Skipped</div></div>
+      <div class="rs"><div class="rs-val yellow" id="resTime">0:00</div><div class="rs-label">Time Taken</div></div>
+    </div>
+
+    <div class="review-title">📋 Question Review</div>
+    <div class="review-list" id="reviewList"></div>
+
+    <div class="result-actions">
+      <button class="btn-result primary" onclick="retakeExam()">🔄 Retake Exam</button>
+      <button class="btn-result outline" onclick="backToLearn()">📖 Back to Study</button>
+    </div>
+  </div>
+</div>
+
+<button id="backTop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// LEARN CONTENT DATA
+// ══════════════════════════════════════════════════════════
+const SECTIONS = [
+  { tag:"SECTION 01", title:"SQL Fundamentals", qs:[
+    { lv:"easy", q:"What is SQL? What is it used for?",
+      a:`<p><strong>SQL (Structured Query Language)</strong> is the standard language for communicating with relational databases. It lets you create, read, update, and delete data.</p>
+      <ul><li><strong>Query data</strong> — retrieve specific records from large datasets</li>
+      <li><strong>Modify data</strong> — insert, update, delete records</li>
+      <li><strong>Define structure</strong> — create and alter tables, indexes</li>
+      <li><strong>Control access</strong> — manage user permissions</li>
+      <li><strong>Manage transactions</strong> — ensure data integrity</li></ul>
+      <div class="tip">SQL has been the #1 data skill for 40+ years — MySQL, PostgreSQL, SQLite, SQL Server, Oracle all use it.</div>`},
+    { lv:"easy", q:"What are DDL, DML, DCL, and TCL?",
+      a:`<div class="tbl-wrap"><table class="qt"><thead><tr><th>Category</th><th>Commands</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td><strong>DDL</strong> — Data Definition</td><td>CREATE, ALTER, DROP, TRUNCATE</td><td>Define/modify database structure</td></tr>
+      <tr><td><strong>DML</strong> — Data Manipulation</td><td>SELECT, INSERT, UPDATE, DELETE</td><td>Work with data in tables</td></tr>
+      <tr><td><strong>DCL</strong> — Data Control</td><td>GRANT, REVOKE</td><td>Control access permissions</td></tr>
+      <tr><td><strong>TCL</strong> — Transaction Control</td><td>COMMIT, ROLLBACK, SAVEPOINT</td><td>Manage transactions</td></tr>
+      </tbody></table></div>
+      <div class="sql"><span class="kw">CREATE TABLE</span> <span class="tbl">emp</span> (<span class="col">id</span> <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>);  <span class="cm">-- DDL</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">emp</span> <span class="kw">VALUES</span> (<span class="num">1</span>);              <span class="cm">-- DML</span>
+<span class="kw">GRANT SELECT ON</span> <span class="tbl">emp</span> <span class="kw">TO</span> <span class="str">'user1'</span>;       <span class="cm">-- DCL</span>
+<span class="kw">COMMIT</span>;                                  <span class="cm">-- TCL</span></div>`},
+    { lv:"easy", q:"What is the difference between DELETE, TRUNCATE, and DROP?",
+      a:`<div class="tbl-wrap"><table class="qt"><thead><tr><th>Feature</th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr></thead><tbody>
+      <tr><td>Category</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+      <tr><td>Removes</td><td>Specific rows</td><td>All rows</td><td>Entire table</td></tr>
+      <tr><td>WHERE clause</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+      <tr><td>Rollback</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+      <tr><td>Table structure</td><td>Kept</td><td>Kept</td><td>Removed</td></tr>
+      </tbody></table></div>
+      <div class="warn">Never use TRUNCATE or DROP in production without a backup!</div>`},
+    { lv:"easy", q:"What are SQL Constraints? List all types.",
+      a:`<ul><li><strong>PRIMARY KEY</strong> — Unique + Not Null identifier for each row</li>
+      <li><strong>FOREIGN KEY</strong> — Links to another table's PK, enforces referential integrity</li>
+      <li><strong>UNIQUE</strong> — All values in column must be different</li>
+      <li><strong>NOT NULL</strong> — Column cannot be empty/NULL</li>
+      <li><strong>DEFAULT</strong> — Default value when none is provided</li>
+      <li><strong>CHECK</strong> — Custom validation rule on column values</li></ul>
+      <div class="sql"><span class="kw">CREATE TABLE</span> <span class="tbl">products</span> (
+  <span class="col">id</span>     <span class="fn">INT</span>            <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="col">name</span>   <span class="fn">VARCHAR</span>(<span class="num">200</span>)  <span class="kw">NOT NULL</span>,
+  <span class="col">sku</span>    <span class="fn">VARCHAR</span>(<span class="num">50</span>)   <span class="kw">UNIQUE</span>,
+  <span class="col">price</span>  <span class="fn">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>) <span class="kw">CHECK</span> (<span class="col">price</span> > <span class="num">0</span>),
+  <span class="col">stock</span>  <span class="fn">INT</span>            <span class="kw">DEFAULT</span> <span class="num">0</span>
+);</div>`},
+    { lv:"easy", q:"What is Primary Key vs Foreign Key?",
+      a:`<p><strong>Primary Key (PK)</strong> uniquely identifies each row in a table. Rules: UNIQUE, NOT NULL, only ONE per table.</p>
+      <p><strong>Foreign Key (FK)</strong> is a column in one table that references the PK of another table — linking them together.</p>
+      <div class="sql"><span class="kw">CREATE TABLE</span> <span class="tbl">departments</span> (<span class="col">id</span> <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>, <span class="col">name</span> <span class="fn">VARCHAR</span>(<span class="num">100</span>));
+<span class="kw">CREATE TABLE</span> <span class="tbl">employees</span> (
+  <span class="col">id</span>      <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+  <span class="col">name</span>    <span class="fn">VARCHAR</span>(<span class="num">100</span>),
+  <span class="col">dept_id</span> <span class="fn">INT</span>,
+  <span class="kw">FOREIGN KEY</span> (<span class="col">dept_id</span>) <span class="kw">REFERENCES</span> <span class="tbl">departments</span>(<span class="col">id</span>) <span class="kw">ON DELETE CASCADE</span>
+);</div>
+      <div class="note">FK enforces referential integrity — you can't add an employee with a dept_id that doesn't exist in departments.</div>`},
+    { lv:"easy", q:"What is the difference between CHAR and VARCHAR?",
+      a:`<div class="tbl-wrap"><table class="qt"><thead><tr><th>Feature</th><th>CHAR(n)</th><th>VARCHAR(n)</th></tr></thead><tbody>
+      <tr><td>Storage</td><td>Fixed-length always n bytes</td><td>Variable — only what's needed</td></tr>
+      <tr><td>Padding</td><td>Pads with spaces</td><td>No padding</td></tr>
+      <tr><td>Speed</td><td>Faster (fixed size)</td><td>Slightly slower</td></tr>
+      <tr><td>Best for</td><td>Fixed data (country codes, gender)</td><td>Variable data (names, emails)</td></tr>
+      </tbody></table></div>
+      <div class="sql"><span class="col">country_code</span> <span class="fn">CHAR</span>(<span class="num">2</span>),      <span class="cm">-- 'IN', 'US' — always 2 chars</span>
+<span class="col">full_name</span>    <span class="fn">VARCHAR</span>(<span class="num">100</span>)  <span class="cm">-- 'Alice' to 'Alexander Hamilton'</span></div>`},
+  ]},
+  { tag:"SECTION 02", title:"SELECT & Filtering", qs:[
+    { lv:"easy", q:"What is the correct execution order of SQL clauses?",
+      a:`<p>SQL clauses are written in one order but <strong>executed in a different order</strong>:</p>
+      <div class="sql"><span class="kw">SELECT</span>   col       <span class="cm">-- 6th executed</span>
+<span class="kw">FROM</span>     table     <span class="cm">-- 1st executed</span>
+<span class="kw">JOIN</span>     other     <span class="cm">-- 2nd executed</span>
+<span class="kw">WHERE</span>    condition <span class="cm">-- 3rd executed</span>
+<span class="kw">GROUP BY</span> col       <span class="cm">-- 4th executed</span>
+<span class="kw">HAVING</span>   condition <span class="cm">-- 5th executed</span>
+<span class="kw">ORDER BY</span> col       <span class="cm">-- 7th executed</span>
+<span class="kw">LIMIT</span>    n         <span class="cm">-- 8th executed</span></div>
+      <div class="warn">This is why you CANNOT use a SELECT alias in WHERE — WHERE runs BEFORE SELECT!</div>`},
+    { lv:"easy", q:"What is the difference between WHERE and HAVING?",
+      a:`<div class="tbl-wrap"><table class="qt"><thead><tr><th>Feature</th><th>WHERE</th><th>HAVING</th></tr></thead><tbody>
+      <tr><td>Filters</td><td>Individual rows</td><td>Grouped results</td></tr>
+      <tr><td>Runs</td><td>BEFORE GROUP BY</td><td>AFTER GROUP BY</td></tr>
+      <tr><td>Aggregate functions</td><td>❌ Cannot use</td><td>✅ Can use (COUNT, SUM...)</td></tr>
+      </tbody></table></div>
+      <div class="sql"><span class="kw">SELECT</span> <span class="col">dept</span>, <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> > <span class="num">50000</span>    <span class="cm">-- filter rows first</span>
+<span class="kw">GROUP BY</span> <span class="col">dept</span>
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > <span class="num">5</span>;   <span class="cm">-- then filter groups</span></div>`},
+    { lv:"easy", q:"How do you use LIKE for pattern matching?",
+      a:`<p><strong>% matches any sequence of characters. _ matches exactly one character.</strong></p>
+      <div class="sql"><span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">LIKE</span> <span class="str">'A%'</span>      <span class="cm">-- starts with A</span>
+<span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">LIKE</span> <span class="str">'%son'</span>    <span class="cm">-- ends with son</span>
+<span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">LIKE</span> <span class="str">'%ar%'</span>    <span class="cm">-- contains ar</span>
+<span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">LIKE</span> <span class="str">'_l%'</span>     <span class="cm">-- second char is l</span>
+<span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">LIKE</span> <span class="str">'_____'</span>   <span class="cm">-- exactly 5 characters</span></div>
+      <div class="note">LIKE is case-insensitive in MySQL but case-sensitive in PostgreSQL by default.</div>`},
+    { lv:"medium", q:"How do you find and handle NULL values in SQL?",
+      a:`<p>NULL means unknown/missing. You CANNOT use = or != with NULL — always use IS NULL / IS NOT NULL.</p>
+      <div class="sql"><span class="kw">WHERE</span> <span class="col">phone</span> <span class="kw">IS NULL</span>      <span class="cm">-- ✅ correct</span>
+<span class="kw">WHERE</span> <span class="col">phone</span> = <span class="kw">NULL</span>        <span class="cm">-- ❌ always false!</span>
+
+<span class="cm">-- Replace NULL with default using COALESCE</span>
+<span class="kw">SELECT</span> <span class="fn">COALESCE</span>(<span class="col">phone</span>, <span class="str">'N/A'</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cm">-- NULLIF: return NULL if two values are equal</span>
+<span class="kw">SELECT</span> <span class="fn">NULLIF</span>(<span class="col">score</span>, <span class="num">0</span>) <span class="kw">FROM</span> <span class="tbl">results</span>; <span class="cm">-- returns NULL if score=0</span></div>`},
+  ]},
+  { tag:"SECTION 03", title:"JOINs", qs:[
+    { lv:"easy", q:"What are the types of SQL JOINs?",
+      a:`<div class="tbl-wrap"><table class="qt"><thead><tr><th>JOIN Type</th><th>Returns</th></tr></thead><tbody>
+      <tr><td><strong>INNER JOIN</strong></td><td>Only rows matching in BOTH tables</td></tr>
+      <tr><td><strong>LEFT JOIN</strong></td><td>All rows from left + matching from right (NULL if no match)</td></tr>
+      <tr><td><strong>RIGHT JOIN</strong></td><td>All rows from right + matching from left (NULL if no match)</td></tr>
+      <tr><td><strong>FULL OUTER JOIN</strong></td><td>All rows from both tables (NULL where no match)</td></tr>
+      <tr><td><strong>CROSS JOIN</strong></td><td>Every combination — cartesian product</td></tr>
+      <tr><td><strong>SELF JOIN</strong></td><td>Table joined to itself (e.g., employee-manager)</td></tr>
+      </tbody></table></div>`},
+    { lv:"medium", q:"What is the difference between INNER JOIN and LEFT JOIN?",
+      a:`<div class="sql"><span class="cm">-- INNER JOIN: only matched rows</span>
+<span class="kw">SELECT</span> e.<span class="col">name</span>, d.<span class="col">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span> e
+<span class="kw">INNER JOIN</span> <span class="tbl">departments</span> d <span class="kw">ON</span> e.<span class="col">dept_id</span> = d.<span class="col">id</span>;
+<span class="cm">-- Excludes employees with no department</span>
+
+<span class="cm">-- LEFT JOIN: all employees including those without dept</span>
+<span class="kw">SELECT</span> e.<span class="col">name</span>, d.<span class="col">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span> e
+<span class="kw">LEFT JOIN</span> <span class="tbl">departments</span> d <span class="kw">ON</span> e.<span class="col">dept_id</span> = d.<span class="col">id</span>;
+<span class="cm">-- Includes employees with NULL department</span>
+
+<span class="cm">-- Find employees with NO department</span>
+<span class="kw">SELECT</span> e.<span class="col">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span> e
+<span class="kw">LEFT JOIN</span> <span class="tbl">departments</span> d <span class="kw">ON</span> e.<span class="col">dept_id</span> = d.<span class="col">id</span>
+<span class="kw">WHERE</span> d.<span class="col">id</span> <span class="kw">IS NULL</span>;</div>
+      <div class="tip">Classic interview trick: use LEFT JOIN + WHERE right_table.id IS NULL to find unmatched records.</div>`},
+    { lv:"medium", q:"What is a SELF JOIN? Give an example.",
+      a:`<p>A SELF JOIN joins a table to itself. Used for hierarchical data like employee-manager relationships.</p>
+      <div class="sql"><span class="kw">SELECT</span>
+  e.<span class="col">name</span>  <span class="kw">AS</span> employee,
+  m.<span class="col">name</span>  <span class="kw">AS</span> manager
+<span class="kw">FROM</span> <span class="tbl">employees</span> e
+<span class="kw">LEFT JOIN</span> <span class="tbl">employees</span> m <span class="kw">ON</span> e.<span class="col">manager_id</span> = m.<span class="col">id</span>;</div>
+      <div class="note">Always use table aliases in self joins — it's the only way to distinguish the two copies of the table.</div>`},
+  ]},
+  { tag:"SECTION 04", title:"Aggregate Functions & Grouping", qs:[
+    { lv:"easy", q:"What are aggregate functions? Explain COUNT, SUM, AVG, MIN, MAX.",
+      a:`<p>Aggregate functions calculate a single result from multiple rows.</p>
+      <div class="sql"><span class="kw">SELECT</span>
+  <span class="fn">COUNT</span>(*)           <span class="kw">AS</span> total_rows,
+  <span class="fn">COUNT</span>(<span class="col">email</span>)       <span class="kw">AS</span> non_null_emails,
+  <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> <span class="col">dept</span>) <span class="kw">AS</span> unique_depts,
+  <span class="fn">SUM</span>(<span class="col">salary</span>)         <span class="kw">AS</span> total_payroll,
+  <span class="fn">AVG</span>(<span class="col">salary</span>)         <span class="kw">AS</span> avg_salary,
+  <span class="fn">MIN</span>(<span class="col">salary</span>)         <span class="kw">AS</span> lowest,
+  <span class="fn">MAX</span>(<span class="col">salary</span>)         <span class="kw">AS</span> highest
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</div>
+      <div class="warn">Aggregate functions ignore NULLs — except COUNT(*) which counts ALL rows including NULL rows.</div>`},
+    { lv:"medium", q:"How do GROUP BY and HAVING work together?",
+      a:`<div class="sql"><span class="cm">-- Average salary per department, only depts with avg > 60000</span>
+<span class="kw">SELECT</span> <span class="col">dept</span>, <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw">AS</span> avg_sal, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> headcount
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="col">status</span> = <span class="str">'active'</span>   <span class="cm">-- filters rows first</span>
+<span class="kw">GROUP BY</span> <span class="col">dept</span>              <span class="cm">-- groups remaining rows</span>
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(<span class="col">salary</span>) > <span class="num">60000</span> <span class="cm">-- filters groups</span>
+<span class="kw">ORDER BY</span> avg_sal <span class="kw">DESC</span>;</div>`},
+    { lv:"hard", q:"Write a query to find the second highest salary.",
+      a:`<div class="sql"><span class="cm">-- Method 1: LIMIT + OFFSET</span>
+<span class="kw">SELECT DISTINCT</span> <span class="col">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">ORDER BY</span> <span class="col">salary</span> <span class="kw">DESC</span> <span class="kw">LIMIT</span> <span class="num">1</span> <span class="kw">OFFSET</span> <span class="num">1</span>;
+
+<span class="cm">-- Method 2: Subquery (works in all DBs)</span>
+<span class="kw">SELECT</span> <span class="fn">MAX</span>(<span class="col">salary</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> < (<span class="kw">SELECT</span> <span class="fn">MAX</span>(<span class="col">salary</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>);
+
+<span class="cm">-- Method 3: DENSE_RANK (best — handles ties)</span>
+<span class="kw">SELECT</span> <span class="col">salary</span> <span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> <span class="col">salary</span>, <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> rnk
+  <span class="kw">FROM</span> <span class="tbl">employees</span>
+) t <span class="kw">WHERE</span> rnk = <span class="num">2</span>;</div>
+      <div class="tip">DENSE_RANK is the best answer — it handles ties and is generalizable to Nth highest.</div>`},
+  ]},
+  { tag:"SECTION 05", title:"Subqueries & CTEs", qs:[
+    { lv:"medium", q:"What is a Subquery? What are its types?",
+      a:`<p>A subquery is a SELECT nested inside another SQL statement. Inner query runs first.</p>
+      <div class="sql"><span class="cm">-- Scalar subquery: employees above average salary</span>
+<span class="kw">SELECT</span> <span class="col">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> > (<span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>);
+
+<span class="cm">-- IN subquery: employees in IT or HR</span>
+<span class="kw">SELECT</span> <span class="col">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="col">dept_id</span> <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> <span class="col">id</span> <span class="kw">FROM</span> <span class="tbl">departments</span> <span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">IN</span> (<span class="str">'IT'</span>,<span class="str">'HR'</span>)
+);</div>`},
+    { lv:"medium", q:"What is a CTE? How is it better than a subquery?",
+      a:`<p>A <strong>CTE (Common Table Expression)</strong> is a named temporary result set using the WITH keyword.</p>
+      <div class="sql"><span class="kw">WITH</span> <span class="tbl">high_earners</span> <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="col">name</span>, <span class="col">salary</span>, <span class="col">dept_id</span>
+  <span class="kw">FROM</span> <span class="tbl">employees</span>
+  <span class="kw">WHERE</span> <span class="col">salary</span> > <span class="num">80000</span>
+)
+<span class="kw">SELECT</span> h.<span class="col">name</span>, d.<span class="col">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">high_earners</span> h
+<span class="kw">JOIN</span> <span class="tbl">departments</span> d <span class="kw">ON</span> h.<span class="col">dept_id</span> = d.<span class="col">id</span>;</div>
+      <ul><li><strong>Reusable</strong> — define once, reference multiple times</li>
+      <li><strong>Readable</strong> — like naming variables in code</li>
+      <li><strong>Supports recursion</strong> — for hierarchical data</li></ul>`},
+    { lv:"hard", q:"What is EXISTS? When is it better than IN?",
+      a:`<div class="sql"><span class="cm">-- EXISTS: true if subquery returns any rows</span>
+<span class="kw">SELECT</span> <span class="col">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span> e
+<span class="kw">WHERE EXISTS</span> (
+  <span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> <span class="tbl">orders</span> o
+  <span class="kw">WHERE</span> o.<span class="col">employee_id</span> = e.<span class="col">id</span>
+);</div>
+      <ul><li><strong>EXISTS</strong> is faster when subquery returns many rows (stops at first match)</li>
+      <li><strong>IN</strong> is faster when subquery returns few rows</li>
+      <li><strong>NOT IN</strong> returns empty if subquery has any NULL — use NOT EXISTS instead!</li></ul>`},
+  ]},
+  { tag:"SECTION 06", title:"Window Functions", qs:[
+    { lv:"hard", q:"What are Window Functions? How differ from GROUP BY?",
+      a:`<p>Window functions perform calculations across related rows WITHOUT collapsing them like GROUP BY.</p>
+      <div class="sql"><span class="cm">-- GROUP BY: one row per group</span>
+<span class="kw">SELECT</span> <span class="col">dept</span>, <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">GROUP BY</span> <span class="col">dept</span>;
+
+<span class="cm">-- Window: keeps all rows + adds dept average</span>
+<span class="kw">SELECT</span> <span class="col">name</span>, <span class="col">salary</span>,
+  <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> <span class="col">dept</span>) <span class="kw">AS</span> dept_avg
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</div>`},
+    { lv:"hard", q:"Explain ROW_NUMBER, RANK, and DENSE_RANK.",
+      a:`<div class="tbl-wrap"><table class="qt"><thead><tr><th>Name</th><th>Salary</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr></thead><tbody>
+      <tr><td>Alice</td><td>90000</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>Bob</td><td>80000</td><td>2</td><td>2</td><td>2</td></tr>
+      <tr><td>Carol</td><td>80000</td><td>3</td><td>2</td><td>2</td></tr>
+      <tr><td>David</td><td>70000</td><td>4</td><td>4</td><td>3</td></tr>
+      </tbody></table></div>
+      <ul><li><strong>ROW_NUMBER</strong> — Always unique, arbitrary for ties</li>
+      <li><strong>RANK</strong> — Same rank for ties, then skips numbers (gap)</li>
+      <li><strong>DENSE_RANK</strong> — Same rank for ties, no gaps</li></ul>
+      <div class="tip">Use DENSE_RANK for Nth highest salary queries!</div>`},
+    { lv:"hard", q:"What are LAG and LEAD? Give an example.",
+      a:`<p>LAG accesses the previous row. LEAD accesses the next row. Perfect for comparing consecutive records.</p>
+      <div class="sql"><span class="kw">SELECT</span>
+  <span class="col">month</span>, <span class="col">revenue</span>,
+  <span class="fn">LAG</span>(<span class="col">revenue</span>) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">month</span>)  <span class="kw">AS</span> prev_month,
+  <span class="fn">LEAD</span>(<span class="col">revenue</span>) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">month</span>) <span class="kw">AS</span> next_month,
+  <span class="col">revenue</span> - <span class="fn">LAG</span>(<span class="col">revenue</span>) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">month</span>) <span class="kw">AS</span> growth
+<span class="kw">FROM</span> <span class="tbl">monthly_sales</span>;</div>`},
+  ]},
+  { tag:"SECTION 07", title:"Performance & Design", qs:[
+    { lv:"medium", q:"What is an Index? What are the types?",
+      a:`<p>An index speeds up data retrieval like a book index — jump directly to the right page instead of reading every page.</p>
+      <div class="sql"><span class="kw">CREATE INDEX</span> idx_name <span class="kw">ON</span> <span class="tbl">employees</span> (<span class="col">name</span>);
+<span class="kw">CREATE UNIQUE INDEX</span> idx_email <span class="kw">ON</span> <span class="tbl">employees</span> (<span class="col">email</span>);
+<span class="kw">CREATE INDEX</span> idx_dept_sal <span class="kw">ON</span> <span class="tbl">employees</span> (<span class="col">dept_id</span>, <span class="col">salary</span>);
+<span class="kw">EXPLAIN SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="col">email</span> = <span class="str">'a@b.com'</span>;</div>
+      <div class="warn">Too many indexes slow INSERT/UPDATE/DELETE — DB must update all indexes on every write!</div>`},
+    { lv:"hard", q:"What are Transactions and ACID properties?",
+      a:`<p>A transaction is a group of operations that succeed together or fail together.</p>
+      <ul><li><strong>Atomicity</strong> — All or nothing</li>
+      <li><strong>Consistency</strong> — DB always in a valid state</li>
+      <li><strong>Isolation</strong> — Concurrent transactions don't interfere</li>
+      <li><strong>Durability</strong> — Committed changes survive crashes</li></ul>
+      <div class="sql"><span class="kw">START TRANSACTION</span>;
+<span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> <span class="col">balance</span> = <span class="col">balance</span> - <span class="num">1000</span> <span class="kw">WHERE</span> <span class="col">id</span> = <span class="num">1</span>;
+<span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> <span class="col">balance</span> = <span class="col">balance</span> + <span class="num">1000</span> <span class="kw">WHERE</span> <span class="col">id</span> = <span class="num">2</span>;
+<span class="kw">COMMIT</span>;   <span class="cm">-- save both</span>
+<span class="cm">-- or ROLLBACK; -- undo both</span></div>`},
+    { lv:"hard", q:"What is database Normalization? Explain 1NF, 2NF, 3NF.",
+      a:`<p>Normalization organizes a database to reduce redundancy and improve integrity.</p>
+      <ul><li><strong>1NF</strong> — Each column has atomic values; no repeating groups; unique rows</li>
+      <li><strong>2NF</strong> — In 1NF + no partial dependencies (all non-key columns depend on full PK)</li>
+      <li><strong>3NF</strong> — In 2NF + no transitive dependencies (non-key columns depend only on PK)</li></ul>
+      <div class="sql"><span class="cm">-- ❌ Violates 3NF: zip_code determines city (transitive)</span>
+<span class="cm">-- employees: emp_id, name, zip_code, city</span>
+
+<span class="cm">-- ✅ 3NF: split into two tables</span>
+<span class="cm">-- employees: emp_id, name, zip_code</span>
+<span class="cm">-- locations: zip_code, city</span></div>`},
+    { lv:"expert", q:"What are Views? What are their advantages and limitations?",
+      a:`<p>A View is a saved SELECT query acting as a virtual table. Doesn't store data, only the query.</p>
+      <div class="sql"><span class="kw">CREATE VIEW</span> <span class="tbl">emp_details</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> e.<span class="col">id</span>, e.<span class="col">name</span>, d.<span class="col">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> e <span class="kw">JOIN</span> <span class="tbl">departments</span> d <span class="kw">ON</span> e.<span class="col">dept_id</span> = d.<span class="col">id</span>;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">emp_details</span> <span class="kw">WHERE</span> <span class="col">dept_name</span> = <span class="str">'IT'</span>;</div>
+      <p><strong>✅ Advantages:</strong> Simplify complex queries, security (hide sensitive columns), abstraction</p>
+      <p><strong>❌ Limitations:</strong> No performance gain, cannot update through complex views</p>`},
+  ]},
+];
+
+// ══════════════════════════════════════════════════════════
+// EXAM QUESTIONS (25 MCQ)
+// ══════════════════════════════════════════════════════════
+const EXAM_QS = [
+  { q:"What does SQL stand for?", lv:"easy",
+    opts:["Simple Query Logic","Structured Query Language","Standard Question Language","System Query Layer"],
+    ans:1, exp:"SQL = Structured Query Language. It's the standard language for managing relational databases." },
+  { q:"Which SQL command is used to retrieve data from a table?", lv:"easy",
+    opts:["INSERT","UPDATE","SELECT","FETCH"],
+    ans:2, exp:"SELECT is the most fundamental SQL command — it retrieves data from one or more tables." },
+  { q:"What does DDL stand for in SQL?", lv:"easy",
+    opts:["Data Definition Language","Data Deletion Language","Dynamic Data Layer","Data Display Language"],
+    ans:0, exp:"DDL = Data Definition Language. Commands: CREATE, ALTER, DROP, TRUNCATE — they define/modify database structure." },
+  { q:"Which clause filters rows BEFORE grouping?", lv:"easy",
+    opts:["HAVING","GROUP BY","WHERE","FILTER"],
+    ans:2, exp:"WHERE filters individual rows BEFORE GROUP BY runs. HAVING filters groups AFTER GROUP BY." },
+  { q:"What does PRIMARY KEY constraint ensure?", lv:"easy",
+    opts:["Values are unique only","Values are not null only","Values are unique AND not null","Values are sequential"],
+    ans:2, exp:"PRIMARY KEY = UNIQUE + NOT NULL combined. Every table should have exactly one primary key." },
+  { q:"Which SQL JOIN returns ONLY rows that match in BOTH tables?", lv:"easy",
+    opts:["LEFT JOIN","RIGHT JOIN","FULL JOIN","INNER JOIN"],
+    ans:3, exp:"INNER JOIN returns only rows with matching values in both tables. Non-matched rows are excluded." },
+  { q:"What is the correct SQL clause execution order?", lv:"medium",
+    opts:["SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY","FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY","WHERE → FROM → SELECT → GROUP BY → HAVING → ORDER BY","FROM → SELECT → WHERE → HAVING → GROUP BY → ORDER BY"],
+    ans:1, exp:"FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. SELECT runs 6th, not first!" },
+  { q:"Which aggregate function counts only NON-NULL values in a column?", lv:"medium",
+    opts:["COUNT(*)","COUNT(column_name)","SUM(column_name)","TOTAL(column_name)"],
+    ans:1, exp:"COUNT(column_name) counts only non-NULL values. COUNT(*) counts ALL rows including those with NULLs." },
+  { q:"How do you correctly check for NULL in SQL?", lv:"easy",
+    opts:["WHERE col = NULL","WHERE col == NULL","WHERE col IS NULL","WHERE col NULL"],
+    ans:2, exp:"Always use IS NULL or IS NOT NULL. Using = NULL always evaluates to false in SQL!" },
+  { q:"What does DISTINCT do in a SELECT query?", lv:"easy",
+    opts:["Sorts results in descending order","Removes duplicate rows from results","Filters rows by a condition","Groups rows together"],
+    ans:1, exp:"DISTINCT removes duplicate rows from query results. It works across all selected columns combined." },
+  { q:"Which JOIN returns ALL rows from the LEFT table, with NULLs for non-matches on the right?", lv:"medium",
+    opts:["INNER JOIN","RIGHT JOIN","FULL JOIN","LEFT JOIN"],
+    ans:3, exp:"LEFT JOIN returns ALL rows from the left table, and matching rows from the right. NULL for right side when no match." },
+  { q:"What is the difference between CHAR(10) and VARCHAR(10)?", lv:"medium",
+    opts:["No difference","CHAR always uses 10 bytes; VARCHAR uses only what's needed","VARCHAR always uses 10 bytes; CHAR uses only what's needed","CHAR is for numbers; VARCHAR is for text"],
+    ans:1, exp:"CHAR(10) always uses exactly 10 bytes (pads with spaces). VARCHAR(10) uses only the bytes needed for the actual data." },
+  { q:"Which window function assigns the same rank to tied values with NO gaps?", lv:"hard",
+    opts:["ROW_NUMBER()","RANK()","DENSE_RANK()","NTILE()"],
+    ans:2, exp:"DENSE_RANK assigns same rank to ties without gaps. RANK has gaps (e.g., 1,2,2,4). ROW_NUMBER is always unique." },
+  { q:"What is a CTE (Common Table Expression) defined with?", lv:"medium",
+    opts:["AS keyword","WITH keyword","DEFINE keyword","CREATE TEMP keyword"],
+    ans:1, exp:"CTEs are created using the WITH keyword: WITH cte_name AS (SELECT ...). They're temporary named result sets." },
+  { q:"What does TRUNCATE TABLE do compared to DELETE?", lv:"medium",
+    opts:["Truncate allows WHERE clause; DELETE does not","Truncate can be rolled back; DELETE cannot","Truncate removes all rows faster without logging each row; DELETE removes row by row","Truncate drops the table; DELETE keeps it"],
+    ans:2, exp:"TRUNCATE removes all rows instantly without logging each deletion. DELETE removes row by row and can be rolled back." },
+  { q:"Which SQL function returns the current date and time?", lv:"easy",
+    opts:["CURRENT()","TODAY()","NOW()","GETTIME()"],
+    ans:2, exp:"NOW() returns the current date and time. CURDATE() returns only the date. CURTIME() returns only the time." },
+  { q:"What does ACID stand for in database transactions?", lv:"hard",
+    opts:["Atomicity, Consistency, Isolation, Durability","Accuracy, Consistency, Integrity, Data","Atomicity, Correctness, Independence, Durability","Access, Control, Isolation, Database"],
+    ans:0, exp:"ACID = Atomicity (all or nothing), Consistency (valid state), Isolation (no interference), Durability (persists after commit)." },
+  { q:"What is a SELF JOIN used for?", lv:"medium",
+    opts:["Joining two different databases","Joining a table to itself, e.g. employee-manager relationships","Creating a copy of a table","Joining all tables in a database"],
+    ans:1, exp:"SELF JOIN joins a table to itself. Classic use case: employee-manager hierarchy where manager_id references the same employees table." },
+  { q:"Which normal form eliminates transitive dependencies?", lv:"hard",
+    opts:["First Normal Form (1NF)","Second Normal Form (2NF)","Third Normal Form (3NF)","Boyce-Codd Normal Form (BCNF)"],
+    ans:2, exp:"3NF removes transitive dependencies — non-key columns must depend ONLY on the primary key, not on other non-key columns." },
+  { q:"What is the best approach to find the Nth highest salary?", lv:"hard",
+    opts:["Use LIMIT N","Use nested MAX subqueries","Use DENSE_RANK() window function","Use GROUP BY salary HAVING COUNT > N"],
+    ans:2, exp:"DENSE_RANK() is best — it handles ties correctly and is easily adjustable: WHERE DENSE_RANK = N gives any Nth value." },
+  { q:"What does a FOREIGN KEY constraint prevent?", lv:"medium",
+    opts:["Duplicate values in the column","NULL values in the column","Inserting a value that doesn't exist in the referenced table","Values larger than the parent table"],
+    ans:2, exp:"FOREIGN KEY enforces referential integrity — you cannot insert a FK value that doesn't exist as a PK in the referenced table." },
+  { q:"Which SQL command permanently saves changes made in a transaction?", lv:"easy",
+    opts:["SAVE","PUSH","COMMIT","APPLY"],
+    ans:2, exp:"COMMIT permanently saves all changes made in the current transaction. ROLLBACK undoes them." },
+  { q:"What does the HAVING clause require to function?", lv:"medium",
+    opts:["It requires ORDER BY","It requires GROUP BY","It requires WHERE","It requires DISTINCT"],
+    ans:1, exp:"HAVING is used with GROUP BY to filter grouped results. It cannot be used without GROUP BY (in standard SQL)." },
+  { q:"What is a View in SQL?", lv:"medium",
+    opts:["A physical copy of a table","A saved SELECT query that acts as a virtual table","A type of index on a table","A temporary table stored in memory"],
+    ans:1, exp:"A View is a saved SELECT query stored in the DB. It acts like a virtual table but doesn't store data itself." },
+  { q:"Which SQL function retrieves the PREVIOUS row's value in a result set?", lv:"hard",
+    opts:["PREV()","LEAD()","OFFSET()","LAG()"],
+    ans:3, exp:"LAG() accesses the previous row's value. LEAD() accesses the next row's value. Both are window functions." },
+];
+
+// ══════════════════════════════════════════
+// LEARN STATE
+// ══════════════════════════════════════════
+let currentLv = 'all';
+let opened = new Set();
+let totalVisible = 0;
+
+function renderAll() {
+  const q = document.getElementById('searchInp').value.toLowerCase();
+  const root = document.getElementById('root');
+  root.innerHTML = '';
+  totalVisible = 0;
+  SECTIONS.forEach(sec => {
+    const filtered = sec.qs.filter(item =>
+      (currentLv === 'all' || item.lv === currentLv) &&
+      (!q || item.q.toLowerCase().includes(q))
+    );
+    if (!filtered.length) return;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `
+      <div class="sec-head">
+        <div class="sec-tag">${sec.tag}</div>
+        <div class="sec-title">${sec.title}</div>
+        <div class="sec-line"></div>
+      </div>
+      <div class="q-list" id="ql${sec.tag.replace(/\s/g,'')}"></div>`;
+    root.appendChild(wrap);
+    const list = wrap.querySelector(`#ql${sec.tag.replace(/\s/g,'')}`);
+    filtered.forEach((item, i) => {
+      totalVisible++;
+      const uid = `${sec.tag}-${i}`;
+      const isOpen = opened.has(uid);
+      const card = document.createElement('div');
+      card.className = `card${isOpen ? ' open' : ''}`;
+      card.innerHTML = `
+        <div class="card-head" onclick="toggle('${uid}',this)">
+          <span class="q-idx">Q${String(totalVisible).padStart(2,'0')}</span>
+          <span class="q-text">${item.q}</span>
+          <div class="q-right"><span class="badge ${item.lv}">${item.lv}</span><span class="arr">▾</span></div>
+        </div>
+        <div class="card-body"><div class="answer">${item.a}</div></div>`;
+      list.appendChild(card);
+    });
+  });
+  if (!totalVisible) root.innerHTML = `<div class="empty">No questions found!</div>`;
+  document.getElementById('totalQ').textContent = totalVisible;
+  updateProg();
+}
+
+function toggle(uid, head) {
+  const card = head.closest('.card');
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  if (!wasOpen) opened.add(uid);
+  updateProg();
+}
+
+function setLv(btn, lv) {
+  currentLv = lv;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+function updateProg() {
+  const pct = totalVisible > 0 ? Math.round(opened.size / totalVisible * 100) : 0;
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progText').textContent = `${pct}% explored`;
+  document.getElementById('openedQ').textContent = opened.size;
+}
+
+// ══════════════════════════════════════════
+// EXAM STATE
+// ══════════════════════════════════════════
+let examQs = [];
+let examIdx = 0;
+let examAnswers = [];
+let timerInterval = null;
+let timeLeft = 20 * 60;
+let examStartTime = 0;
+let selectedOpt = null;
+let answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam() {
+  examQs = shuffle(EXAM_QS).slice(0, 25);
+  examIdx = 0;
+  examAnswers = new Array(25).fill(null);
+  timeLeft = 20 * 60;
+  examStartTime = Date.now();
+  selectedOpt = null;
+  answered = false;
+  showPage('examPage');
+  startTimer();
+  renderExamQ();
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    const disp = document.getElementById('timerDisplay');
+    disp.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    disp.className = 'timer-display' + (timeLeft <= 60 ? ' danger' : timeLeft <= 180 ? ' warning' : '');
+    if (timeLeft <= 0) { clearInterval(timerInterval); finishExam(); }
+  }, 1000);
+}
+
+function renderExamQ() {
+  const q = examQs[examIdx];
+  selectedOpt = null;
+  answered = false;
+  document.getElementById('examQNum').textContent = `QUESTION ${examIdx + 1} / ${examQs.length}`;
+  document.getElementById('examQCounter').textContent = `Question ${examIdx + 1} of ${examQs.length}`;
+  document.getElementById('examQText').textContent = q.q;
+  document.getElementById('examQBadge').innerHTML = `<span class="badge ${q.lv}">${q.lv}</span>`;
+  document.getElementById('examProgFill').style.width = ((examIdx / examQs.length) * 100) + '%';
+
+  const optWrap = document.getElementById('examOptions');
+  optWrap.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'exam-opt';
+    btn.innerHTML = `<span class="opt-letter">${String.fromCharCode(65+i)}</span> ${opt}`;
+    btn.onclick = () => selectOpt(i);
+    optWrap.appendChild(btn);
+  });
+
+  document.getElementById('examExplanation').className = 'exam-explanation';
+  document.getElementById('btnCheck').style.display = 'inline-flex';
+  document.getElementById('btnCheck').disabled = true;
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnFinish').style.display = 'none';
+}
+
+function selectOpt(i) {
+  if (answered) return;
+  selectedOpt = i;
+  document.querySelectorAll('.exam-opt').forEach((b, idx) => {
+    b.classList.toggle('selected', idx === i);
+    b.querySelector('.opt-letter').style.background = idx === i ? 'var(--accent2)' : '';
+    b.querySelector('.opt-letter').style.color = idx === i ? '#000' : '';
+  });
+  document.getElementById('btnCheck').disabled = false;
+}
+
+function checkAnswer() {
+  if (selectedOpt === null || answered) return;
+  answered = true;
+  const q = examQs[examIdx];
+  examAnswers[examIdx] = selectedOpt;
+  const opts = document.querySelectorAll('.exam-opt');
+  opts.forEach((b, i) => {
+    b.disabled = true;
+    b.classList.remove('selected');
+    if (i === q.ans) { b.classList.add('correct'); b.querySelector('.opt-letter').style.background = 'var(--accent3)'; b.querySelector('.opt-letter').style.color = '#000'; }
+    else if (i === selectedOpt && i !== q.ans) { b.classList.add('wrong'); b.querySelector('.opt-letter').style.background = '#f85149'; b.querySelector('.opt-letter').style.color = '#fff'; }
+  });
+  const expEl = document.getElementById('examExplanation');
+  expEl.innerHTML = `<strong>💡 Explanation:</strong> ${q.exp}`;
+  expEl.className = 'exam-explanation show';
+  document.getElementById('btnCheck').style.display = 'none';
+  if (examIdx < examQs.length - 1) {
+    document.getElementById('btnNext').style.display = 'inline-flex';
+  } else {
+    document.getElementById('btnFinish').style.display = 'inline-flex';
+  }
+}
+
+function skipQuestion() {
+  if (!answered) { examAnswers[examIdx] = null; }
+  if (examIdx < examQs.length - 1) { examIdx++; renderExamQ(); }
+  else finishExam();
+}
+
+function nextQuestion() {
+  if (examIdx < examQs.length - 1) { examIdx++; renderExamQ(); }
+  else finishExam();
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  const timeTaken = Math.floor((Date.now() - examStartTime) / 1000);
+  let correct = 0, wrong = 0, skipped = 0;
+  examQs.forEach((q, i) => {
+    const a = examAnswers[i];
+    if (a === null) skipped++;
+    else if (a === q.ans) correct++;
+    else wrong++;
+  });
+  const pct = Math.round((correct / examQs.length) * 100);
+  let grade, trophy, msg;
+  if (pct >= 90) { grade='A'; trophy='🏆'; msg='Outstanding! You have excellent SQL knowledge. You\'re interview-ready!' }
+  else if (pct >= 75) { grade='B'; trophy='🎯'; msg='Great job! Strong SQL foundation. Review a few weak areas and you\'re set.' }
+  else if (pct >= 60) { grade='C'; trophy='📘'; msg='Good effort. Review the advanced topics — JOINs, window functions, and normalization.' }
+  else if (pct >= 40) { grade='D'; trophy='💪'; msg='Keep practicing! Focus on fundamentals — SELECT, JOINs, and aggregate functions first.' }
+  else { grade='F'; trophy='📖'; msg='Don\'t give up! Go back and study each section carefully, then retake the exam.' }
+
+  document.getElementById('resTrophy').textContent = trophy;
+  document.getElementById('resGrade').textContent = `Grade: ${grade}`;
+  document.getElementById('resGrade').className = `result-grade ${grade}`;
+  document.getElementById('resMsg').textContent = msg;
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resSkipped').textContent = skipped;
+  const m = Math.floor(timeTaken/60), s = timeTaken%60;
+  document.getElementById('resTime').textContent = `${m}:${String(s).padStart(2,'0')}`;
+  document.getElementById('donutPct').textContent = pct + '%';
+  setTimeout(() => {
+    const circ = 2 * Math.PI * 60;
+    const fill = (pct / 100) * circ;
+    const arc = document.getElementById('donutArc');
+    arc.setAttribute('stroke-dasharray', `${fill} ${circ}`);
+    arc.setAttribute('stroke', pct >= 75 ? '#56d364' : pct >= 50 ? '#e3b341' : '#f85149');
+  }, 300);
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  examQs.forEach((q, i) => {
+    const a = examAnswers[i];
+    const isCorrect = a === q.ans;
+    const isSkipped = a === null;
+    const icon = isSkipped ? '⏭️' : isCorrect ? '✅' : '❌';
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = `
+      <span class="review-icon">${icon}</span>
+      <div class="review-q">
+        <strong>Q${i+1}: ${q.q}</strong>
+        ${!isSkipped ? `<div class="review-ans ${isCorrect?'correct':'wrong'}">
+          Your answer: ${q.opts[a]} ${isCorrect ? '✓' : '✗'}
+        </div>` : '<div class="review-ans" style="color:var(--ink3)">Skipped</div>'}
+        ${!isCorrect ? `<div class="review-ans correct">Correct: ${q.opts[q.ans]}</div>` : ''}
+      </div>`;
+    reviewList.appendChild(div);
+  });
+
+  showPage('resultPage');
+}
+
+function retakeExam() { startExam(); }
+function backToLearn() { showPage('learnPage'); window.scrollTo(0,0); }
+
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('show', scrollY > 400);
+});
+
+renderAll();
+</script>
+</body>
+</html>
